@@ -1,32 +1,23 @@
 import SwiftUI
-import Playgrounds
 
+/// Shows the splash, then the live view.
 struct ContentView: View {
+    @State private var showsSplash = true
+
     var body: some View {
         ZStack {
-            // Use your asset as the background; no file extension in the name
-            if UIImage(named: "FOLES_RUNNING") != nil {
-                Image("FOLES_RUNNING")
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
+            if showsSplash {
+                SplashView {
+                    withAnimation(.easeOut(duration: 0.4)) { showsSplash = false }
+                }
+                .transition(.opacity)
             } else {
-                // Fallback to make it obvious if the asset isn't found at runtime
-                Color.yellow
-                    .ignoresSafeArea()
+                CourtView()
             }
-
-            // Existing content
-            Text("Hello, WB!")
-                .padding()
         }
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
